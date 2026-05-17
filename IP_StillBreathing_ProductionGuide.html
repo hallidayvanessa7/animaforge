@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Production Guide — Illegal Peace & Still Breathing</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Share+Tech+Mono&display=swap');
+
+  :root {
+    --bg: #080b14;
+    --bg2: #0d1220;
+    --panel: #111827;
+    --panel2: #161f30;
+    --ip-gold: #f0c040;
+    --ip-red: #e03050;
+    --sb-purple: #9b59ff;
+    --sb-pink: #ff4fa0;
+    --accent-green: #30e0a0;
+    --text: #e8eaf0;
+    --subtext: #8a90a8;
+    --border: rgba(255,255,255,0.07);
+    --glow-gold: rgba(240,192,64,0.25);
+    --glow-purple: rgba(155,89,255,0.25);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::after {
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:9999;
+    opacity:0.4;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, #1a0a30 0%, transparent 65%),
+                radial-gradient(ellipse 60% 40% at 80% 100%, #200a10 0%, transparent 60%),
+                var(--bg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.013) 40px,
+      rgba(255,255,255,0.013) 41px
+    );
+    pointer-events:none;
+  }
+
+  .hero-badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--ip-gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 8vw, 90px);
+    line-height: 1;
+    letter-spacing: 3px;
+    background: linear-gradient(135deg, var(--ip-gold) 0%, #fff 40%, var(--sb-purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    margin-bottom: 14px;
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    color: var(--subtext);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .hero-pills {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .pill {
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 1px solid;
+  }
+
+  .pill-gold { border-color: var(--ip-gold); color: var(--ip-gold); background: rgba(240,192,64,0.08); }
+  .pill-purple { border-color: var(--sb-purple); color: var(--sb-purple); background: rgba(155,89,255,0.08); }
+  .pill-green { border-color: var(--accent-green); color: var(--accent-green); background: rgba(48,224,160,0.08); }
+
+  /* NAV */
+  .toc {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .toc a {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--subtext);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+  .toc a:hover { color: var(--ip-gold); border-color: rgba(240,192,64,0.3); background: rgba(240,192,64,0.05); }
+  .toc a.sb { }
+  .toc a.sb:hover { color: var(--sb-purple); border-color: rgba(155,89,255,0.3); background: rgba(155,89,255,0.05); }
+
+  /* SECTIONS */
+  .section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent);
+    margin: 0 auto;
+  }
+
+  /* SECTION HEADERS */
+  .section-header {
+    margin-bottom: 48px;
+  }
+
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .label-ip { color: var(--ip-gold); }
+  .label-sb { color: var(--sb-purple); }
+  .label-green { color: var(--accent-green); }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    letter-spacing: 2px;
+    line-height: 1.05;
+    color: #fff;
+  }
+
+  .section-title span.gold { color: var(--ip-gold); }
+  .section-title span.purple { color: var(--sb-purple); }
+  .section-title span.red { color: var(--ip-red); }
+  .section-title span.green { color: var(--accent-green); }
+
+  .section-desc {
+    margin-top: 14px;
+    color: var(--subtext);
+    max-width: 680px;
+    font-size: 14px;
+  }
+
+  /* SCENE CARD */
+  .scene-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 32px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .scene-card:hover { border-color: rgba(240,192,64,0.2); }
+
+  .scene-card.sb-card:hover { border-color: rgba(155,89,255,0.2); }
+
+  .scene-header {
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255,255,255,0.02);
+  }
+
+  .scene-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    line-height: 1;
+    color: var(--ip-gold);
+    opacity: 0.6;
+    min-width: 52px;
+  }
+  .scene-num.purple { color: var(--sb-purple); }
+
+  .scene-meta h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.5px;
+  }
+
+  .scene-meta p {
+    font-size: 12px;
+    color: var(--subtext);
+    margin-top: 2px;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .scene-body {
+    padding: 24px 28px;
+  }
+
+  /* STEPS */
+  .step {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .step:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .step-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(240,192,64,0.12);
+    border: 1px solid rgba(240,192,64,0.3);
+    color: var(--ip-gold);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-dot.purple {
+    background: rgba(155,89,255,0.12);
+    border-color: rgba(155,89,255,0.3);
+    color: var(--sb-purple);
+  }
+  .step-dot.green {
+    background: rgba(48,224,160,0.12);
+    border-color: rgba(48,224,160,0.3);
+    color: var(--accent-green);
+  }
+
+  .step-content h4 {
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .step-content p { font-size: 13.5px; color: var(--subtext); line-height: 1.75; }
+
+  /* METHODS TABS */
+  .method-block {
+    background: rgba(255,255,255,0.025);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    padding: 18px 22px;
+    margin-top: 12px;
+  }
+  .method-block.ai-block { border-left: 3px solid var(--accent-green); }
+  .method-block.hand-block { border-left: 3px solid var(--ip-red); }
+  .method-block.flip-block { border-left: 3px solid var(--sb-pink); }
+
+  .method-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .method-label.ai { color: var(--accent-green); }
+  .method-label.hand { color: var(--ip-red); }
+  .method-label.flip { color: var(--sb-pink); }
+
+  .method-block p, .method-block li { font-size: 13px; color: var(--subtext); line-height: 1.7; }
+  .method-block ul { padding-left: 18px; }
+  .method-block li { margin-bottom: 4px; }
+
+  /* CHARACTER CARD */
+  .char-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 8px;
+  }
+
+  .char-card {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    transition: border-color 0.3s;
+  }
+  .char-card:hover { border-color: rgba(240,192,64,0.25); }
+  .char-card.sb { }
+  .char-card.sb:hover { border-color: rgba(155,89,255,0.25); }
+
+  .char-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1.5px;
+    color: var(--ip-gold);
+    margin-bottom: 6px;
+  }
+  .char-name.purple { color: var(--sb-purple); }
+
+  .char-role {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--subtext);
+    margin-bottom: 12px;
+  }
+
+  .char-desc { font-size: 13px; color: var(--subtext); line-height: 1.7; }
+
+  /* TIPS BOX */
+  .tip-box {
+    background: rgba(48,224,160,0.05);
+    border: 1px solid rgba(48,224,160,0.2);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 20px 0;
+  }
+  .tip-box p { font-size: 13px; color: #a0e8d0; line-height: 1.7; }
+  .tip-box strong { color: var(--accent-green); }
+
+  .warn-box {
+    background: rgba(240,192,64,0.05);
+    border: 1px solid rgba(240,192,64,0.2);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 20px 0;
+  }
+  .warn-box p { font-size: 13px; color: #e8d080; line-height: 1.7; }
+  .warn-box strong { color: var(--ip-gold); }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+    margin-top: 8px;
+  }
+  .timeline::before {
+    content:'';
+    position:absolute;
+    left: 6px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--ip-gold), var(--sb-purple), transparent);
+    opacity: 0.3;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 22px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .timeline-item:last-child { border-bottom: none; }
+
+  .timeline-item::before {
+    content:'';
+    position:absolute;
+    left: -25px;
+    top: 6px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ip-gold);
+    box-shadow: 0 0 8px var(--ip-gold);
+  }
+  .timeline-item.purple::before { background: var(--sb-purple); box-shadow: 0 0 8px var(--sb-purple); }
+
+  .timeline-item h4 { font-size: 14px; font-weight: 800; color: #fff; margin-bottom: 5px; }
+  .timeline-item p { font-size: 13px; color: var(--subtext); }
+
+  /* MASTER BIG HEADING */
+  .part-divider {
+    text-align: center;
+    padding: 60px 24px 40px;
+    background: radial-gradient(ellipse 80% 100% at 50% 0%, rgba(155,89,255,0.08) 0%, transparent 70%);
+  }
+  .part-divider.ip-part {
+    background: radial-gradient(ellipse 80% 100% at 50% 0%, rgba(240,192,64,0.08) 0%, transparent 70%);
+  }
+
+  .part-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--subtext);
+    margin-bottom: 16px;
+  }
+
+  .part-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 10vw, 100px);
+    letter-spacing: 4px;
+    line-height: 1;
+  }
+
+  .part-title.gold { color: var(--ip-gold); text-shadow: 0 0 80px rgba(240,192,64,0.3); }
+  .part-title.purple { color: var(--sb-purple); text-shadow: 0 0 80px rgba(155,89,255,0.3); }
+
+  .part-sub { font-size: 14px; color: var(--subtext); margin-top: 14px; }
+
+  /* CHECKLIST */
+  .checklist {
+    list-style: none;
+    padding: 0;
+  }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 13.5px;
+    color: var(--subtext);
+  }
+  .checklist li::before {
+    content: '□';
+    color: var(--ip-gold);
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .checklist li.sb::before { color: var(--sb-purple); }
+
+  /* TOOL BADGE */
+  .tool-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    border: 1px solid;
+    margin: 2px 3px;
+  }
+  .tool-badge.flipaclip { border-color: var(--sb-pink); color: var(--sb-pink); background: rgba(255,79,160,0.08); }
+  .tool-badge.ai { border-color: var(--accent-green); color: var(--accent-green); background: rgba(48,224,160,0.08); }
+  .tool-badge.free { border-color: var(--ip-gold); color: var(--ip-gold); background: rgba(240,192,64,0.08); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 60px 24px;
+    border-top: 1px solid var(--border);
+    background: linear-gradient(180deg, transparent, rgba(155,89,255,0.04));
+  }
+  footer p { font-size: 12px; color: var(--subtext); font-family: 'Share Tech Mono', monospace; letter-spacing: 2px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .toc { padding: 12px 16px; }
+    .scene-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .scene-num { font-size: 28px; }
+    .char-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✦ Complete Creator's Production Guide ✦</div>
+  <h1>ILLEGAL PEACE<br>& STILL BREATHING</h1>
+  <p class="hero-sub">Episode 1 Animation · Manga Production · Scene-by-Scene Breakdown</p>
+  <div class="hero-pills">
+    <span class="pill pill-gold">✦ FlipaClip</span>
+    <span class="pill pill-green">✦ AI-Assisted</span>
+    <span class="pill pill-purple">✦ Hand Drawn</span>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="toc">
+  <a href="#ip-chars">IP Characters</a>
+  <a href="#ip-setup">IP Setup</a>
+  <a href="#ip-scenes">IP Scenes</a>
+  <a href="#ip-audio">IP Audio</a>
+  <a href="#ip-export">IP Export</a>
+  <a href="#sb-intro" class="sb">SB Intro</a>
+  <a href="#sb-chars" class="sb">SB Characters</a>
+  <a href="#sb-panels" class="sb">SB Panels</a>
+  <a href="#sb-publish" class="sb">SB Publish</a>
+</nav>
+
+<!-- ═══════════════ PART 1: ILLEGAL PEACE ═══════════════ -->
+<div class="part-divider ip-part">
+  <p class="part-label">Part One</p>
+  <h2 class="part-title gold">ILLEGAL PEACE</h2>
+  <p class="part-sub">Episode 1 — "First Contact" · Full Animation Production Guide</p>
+</div>
+
+<!-- CHARACTER REFERENCES: IP -->
+<div id="ip-chars" class="section">
+  <div class="section-header">
+    <p class="section-label label-ip">✦ Step 0 — Before You Begin</p>
+    <h2 class="section-title">ILLEGAL PEACE<br><span class="gold">Character Bible</span></h2>
+    <p class="section-desc">Lock in every character's look before a single frame is drawn. These are your references for every scene. Keep them pinned open while working.</p>
+  </div>
+
+  <div class="char-grid">
+    <div class="char-card">
+      <div class="char-name">Richain Sodokuoo</div>
+      <div class="char-role">Main Protagonist</div>
+      <p class="char-desc">Tall, lean build with sharp, striking features — the kind of face that reads effortlessly handsome even mid-battle. His hair is a deep indigo-black, layered and slightly tousled, framing golden-amber eyes with a quiet intensity behind them. He dresses in dark, clean-cut clothes — think structured dark jacket, no excess. His expression defaults to composed but his eyes give everything away. Signature detail: a very faint scar at the left side of his jaw, easy to miss.</p>
+    </div>
+    <div class="char-card">
+      <div class="char-name">Daniella Sodokuoo</div>
+      <div class="char-role">Richain's Sister / Core Cast</div>
+      <p class="char-desc">Drop-dead gorgeous with soft but fierce energy — she's the type people underestimate once and never again. Long wavy dark auburn hair with copper highlights that catch light beautifully. Her eyes are a rare warm hazel-green. She has an effortlessly stylish aesthetic: fitted crop silhouettes, earrings that dangle just right, and a resting expression that hovers between bored and knowing. Her smile, when it arrives, is the room-stopper.</p>
+    </div>
+    <div class="char-card">
+      <div class="char-name">Plewtoe Danggadan</div>
+      <div class="char-role">Ally / Comic Anchor</div>
+      <p class="char-desc">Broad-shouldered and taller than he seems at first — a big guy with a surprisingly pretty face. Light brown skin, fluffy medium-length honey-blond hair that never quite behaves, and warm chocolate-brown eyes with naturally long lashes. Usually found in casual oversized fits. He's the one who looks like he should be a model but is currently eating someone else's snacks. Dimples when he laughs. Laughs a lot.</p>
+    </div>
+    <div class="char-card">
+      <div class="char-name">Digharosue Mytosa</div>
+      <div class="char-role">Antagonist / Power Player</div>
+      <p class="char-desc">Unnervingly beautiful in a cold, curated way — the kind of beauty that feels deliberate, like a weapon. Silver-white hair cut precisely, pale violet eyes that hold eye contact a beat too long. Always impeccably dressed in monochrome — whites, grays, deep blacks. Movements are unhurried and deliberate. He doesn't raise his voice. He doesn't need to. Signature detail: a single silver ring on his right index finger that he turns slowly when he's thinking.</p>
+    </div>
+    <div class="char-card">
+      <div class="char-name">Ding Alexander</div>
+      <div class="char-role">Twin — The Open One (No Eye Patch)</div>
+      <p class="char-desc">The warmer twin but "warmer" is still relative — both eyes visible, a rich dark teal color. Dark warm-brown skin, sleek black hair cut close on the sides with length on top, styled back. His expression is the more readable of the two — not soft, but present. Sharp jawline, full lips, usually in fitted dark athletic wear. The one who speaks first in a room. Both twins share the same height (tall), same bone structure, same perfectly symmetrical features.</p>
+    </div>
+    <div class="char-card">
+      <div class="char-name">Ging Alexander</div>
+      <div class="char-role">Twin — The Quiet One (Eye Patch)</div>
+      <p class="char-desc">Identical to Ding in every structural way — same dark warm-brown skin, same sleek black hair, same jaw and build — but the right eye is covered with a fitted black leather eye patch (the story behind it feels earned, whatever it is). The left eye visible: the same dark teal. Where Ding speaks, Ging watches. His presence is heavier — like he's calculating something you'll only understand later. Dresses identically to his brother except for the patch and a single black cord bracelet.</p>
+    </div>
+  </div>
+
+  <div class="warn-box" style="margin-top:28px;">
+    <p><strong>⚠ Consistency Rule:</strong> Before starting FlipaClip or any AI tool, draw or generate one <em>model sheet</em> for each character — front, ¾, and side view, plus one close-up of the face. Save these as your locked references. Every scene you animate should match these sheets.</p>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SETUP -->
+<div id="ip-setup" class="section">
+  <div class="section-header">
+    <p class="section-label label-ip">✦ Step 1 — Project Setup</p>
+    <h2 class="section-title">CANVAS, TOOLS<br><span class="gold">& WORKFLOW SETUP</span></h2>
+    <p class="section-desc">Get everything configured before the first scene so you're not fixing settings mid-production.</p>
+  </div>
+
+  <div class="scene-card">
+    <div class="scene-header">
+      <div class="scene-num">01</div>
+      <div class="scene-meta">
+        <h3>FlipaClip Project Settings</h3>
+        <p>FLIPACLIP SETUP · Do this first</p>
+      </div>
+    </div>
+    <div class="scene-body">
+      <div class="step">
+        <div class="step-dot">A</div>
+        <div class="step-content">
+          <h4>Canvas Size</h4>
+          <p>Create a new project at <strong>1920×1080px (16:9)</strong> — this is your standard YouTube/streaming format. If you're targeting vertical short-form (TikTok/Reels), use <strong>1080×1920</strong> instead. You can always crop later but you can't add resolution.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot">B</div>
+        <div class="step-content">
+          <h4>Frame Rate</h4>
+          <p>Set to <strong>12 FPS</strong> for a classic anime feel that's manageable on mobile. If you want smoother action scenes, bump to <strong>24 FPS</strong> only for fight sequences — you can mix FPS within scenes using timing tricks (hold frames on dialogue, full frames on action).</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot">C</div>
+        <div class="step-content">
+          <h4>Layer Strategy (IMPORTANT)</h4>
+          <p>For every scene, use this layer structure from bottom to top: <strong>Layer 1 — Background</strong> (static, paint once), <strong>Layer 2 — Background characters/extras</strong>, <strong>Layer 3 — Main character body</strong>, <strong>Layer 4 — Main character face/expressions</strong>, <strong>Layer 5 — Effects (light, shadows, particles)</strong>, <strong>Layer 6 — Dialogue FX</strong>. Never merge until the scene is final.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot">D</div>
+        <div class="step-content">
+          <h4>Scene File Naming</h4>
+          <p>Name each FlipaClip project: <strong>IP_EP01_SC[scene number]_[version]</strong> — e.g. <em>IP_EP01_SC01_v2</em>. Export each scene as a separate video file, then combine in a video editor (CapCut, VN, Kinemaster, or Adobe Premiere if you have it).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scene-card">
+    <div class="scene-header">
+      <div class="scene-num">02</div>
+      <div class="scene-meta">
+        <h3>AI-Assisted Animation Setup</h3>
+        <p>AI VIDEO / IMAGE TOOLS · For AI-assisted production</p>
+      </div>
+    </div>
+    <div class="scene-body">
+      <div class="step">
+        <div class="step-dot">A</div>
+        <div class="step-content">
+          <h4>Recommended AI Tools</h4>
+          <p><span class="tool-badge ai">Kling AI</span> <span class="tool-badge ai">Runway ML</span> <span class="tool-badge ai">Pika Labs</span> <span class="tool-badge ai">AnimateDiff</span> — Use these for generating reference motion clips or background scene videos that you can then trace/redraw in FlipaClip. <span class="tool-badge free">Adobe Firefly</span> works for still reference images.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot">B</div>
+        <div class="step-content">
+          <h4>AI Image Generation for Backgrounds</h4>
+          <p>For each background in the episode, prompt an image generator (Midjourney, Ideogram, or Leonardo AI) with the style tag: <em>"anime background art, cinematic, studio quality, [scene description], night/day, moody lighting"</em>. Generate the BG image, import it into FlipaClip as a static reference layer and paint over or trace it to unify the art style.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot">C</div>
+        <div class="step-content">
+          <h4>AI Video for Motion Reference</h4>
+          <p>If you need to animate a complex motion (a character running, a camera pan), generate a short 3–5 second AI video using Kling AI or Runway with your scene description. Import the video into FlipaClip using the reference import function, then frame-by-frame trace the motion you need. This saves enormous time on action scenes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SCENES -->
+<div id="ip-scenes" class="section">
+  <div class="section-header">
+    <p class="section-label label-ip">✦ Step 2 — Scene Production</p>
+    <h2 class="section-title">EPISODE 1<br><span class="gold">SCENE-BY-SCENE GUIDE</span></h2>
+    <p class="section-desc">Every scene from Episode 1 broken down with specific animation instructions for both hand-drawn FlipaClip and AI-assisted methods. Work through these in order.</p>
+  </div>
+
+  <!-- SCENE 1 -->
+  <div class="scene-card">
+    <div class="scene-header">
+      <div class="scene-num">SC01</div>
+      <div class="scene-meta">
+        <h3>COLD OPEN — Title Card + World Intro</h3>
+        <p>DURATION: 15–25 seconds · MOOD: Dark, cinematic, world-building</p>
+      </div>
+    </div>
+    <div class="scene-body">
+      <div class="step">
+        <div class="step-dot">1</div>
+        <div class="step-content">
+          <h4>What Happens</h4>
+          <p>Black screen. Slowly a cityscape emerges — the world of Illegal Peace. Neon signs, night streets, a city that looks normal but feels off. Text fades in: "In a world where peace is a contract…" or your chosen series tagline. Then the title <strong>ILLEGAL PEACE</strong> slams in.</p>
+        </div>
+      </div>
+      <div class="method-block ai-block">
+        <div class="method-label ai">★ AI Method</div>
+        <p>Generate a cinematic city nightscape in Midjourney: <em>"Futuristic urban city at night, anime background art, neon signs, rain-slicked streets, cyberpunk-lite, atmospheric fog, Studio Ghibli lighting quality, wide establishing shot"</em>. Import into FlipaClip. Add a very slow Ken Burns zoom (scale from 100% to 108% over 80 frames at 12fps). Animate the title text appearing with a simple fade + slight upward drift — use FlipaClip's text layer OR composite in CapCut after export.</p>
+      </div>
+      <div class="method-block flip-block">
+        <div class="method-label flip">✏ FlipaClip Hand-Drawn Method</div>
+        <ul>
+          <li>Draw the city skyline on one layer — simplified silhouettes are fine for establishing shots. Use a dark navy/dark teal base.</li>
+          <li>Add neon glow accents using a soft brush in pink, blue, and gold on a separate layer set to <em>Screen</em> blend mode.</li>
+          <li>Hold this frame for 40–60 frames, then cut to black, then bring in the title over 10–15 frames.</li>
+          <li>Use FlipaClip's pen tool with varying pressure for the cityline depth — thick strokes up front, thin strokes far back.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 2 -->
+  <div class="scene-card">
+    <div class="scene-header">
+      <div class="scene-num">SC02</div>
+      <div class="scene-meta">
+        <h3>INTRODUCTION — Richain Sodokuoo First Appearance</h3>
+        <p>DURATION: 30–40 seconds · MOOD: Cool, confident, intriguing</p>
+      </div>
+    </div>
+    <div class="scene-body">
+      <div class="step">
+        <div class="step-dot">1</div>
+        <div class="step-content">
+          <h4>What Happens</h4>
+          <p>We see Richain for the first time. Classic anime intro technique: start on his shoes walking, pan up slowly — legs, torso, hands, and finally face. He should look effortlessly composed in a dark environment (alley, rooftop, or interior). He either says something cool, or there's a voiceover describing the world.</p>
+        </div>
+      </div>
+      <div class="method-block ai-block">
+        <div class="method-label ai">★ AI Method</div>
+        <p>Generate Richain reference images in your image AI with the prompt: <em>"Handsome anime male protagonist, indigo-black layered hair, golden-amber eyes, sharp jaw, dark structured jacket, serious composed expression, cinematic lighting, anime art style, full body and close-up face shot"</em>. Generate multiple poses (standing, ¾ turn, face close-up). Then in FlipaClip, import these as reference images and hand-trace over them to create the panning-up sequence. This gives you perfect proportions while keeping your own style.</p>
+      </div>
+      <div class="method-block flip-block">
+        <div class="method-label flip">✏ FlipaClip Hand-Drawn Method</div>
+        <ul>
+          <li><strong>Frame 1–8:</strong> Static shot of feet/shoes on ground. No movement yet. Holds the tension.</li>
+          <li><strong>Frame 9–20:</strong> The camera pans upward — simulate this by drawing each frame slightly lower on the canvas (character appears to rise into frame).</li>
+          <li><strong>Frame 21–35:</strong> Hold on his face. Draw his expression: composed, sharp. Light source should be from one side (dramatic side lighting = instant cool).</li>
+          <li>Draw his hair with flowing ink strokes — the indigo-black should have 2–3 highlight lines in a slightly lighter blue.</li>
+          <li>His eyes (golden-amber): fill with a warm yellow-gold base, add a darker amber ring around the iris edge, and one white catch-light dot.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 3 -->
+  <div class="scene-card">
+    <div class="scene-header">
+      <div class="scene-num">SC03</div>
+      <div class="scene-meta">
+        <h3>DANIELLA APPEARS — The Sibling Dynamic Established</h3>
+        <p>DURATION: 20–30 seconds · MOOD: Warm but sharp — she controls the room</p>
+      </div>
+    </div>
+    <div class="scene-body">
+      <div class="step">
+        <div class="step-dot">1</div>
+        <div class="step-content">
+          <h4>What Happens</h4>
+          <p>Daniella enters the scene — probably calling out to Richain or responding to something he said. The scene establishes their sibling chemistry immediately. She should feel like an equal, not a sidekick. One shot of her face showing that knowing expression.</p>
+        </div>
+      </div>
+      <div class="method-block ai-block">
+        <div class="method-label ai">★ AI Method</div>
+        <p>AI prompt for Daniella reference: <em>"Gorgeous anime female character, long wavy dark auburn hair with copper highlights, hazel-green eyes, confident elegant energy, crop top or fitted stylish outfit, warm skin tone, beautiful symmetrical face, knowing expression, anime art style, cinematic"</em>. Generate her in both a full-body and a ¾ face shot. Trace into FlipaClip as you did with Richain.</p>
+      </div>
+      <div class="method-block flip-block">
+        <div class="method-label flip">✏ FlipaClip Hand-Drawn Method</div>
+        <ul>
+          <li>For her hair: Start with the overall shape (long wave silhouette), then add internal flow lines that follow the wave direction. Color in layers: dark base, then a mid auburn layer, then copper highlight strands at the top/edges.</li>
+          <li>Her hazel-green eyes are the most important feature — use a warm olive-green with a touch of gold near the pupil.</li>
+          <li>For the sibling scene: Draw them in the same shot if possible. Keep them at slightly different heights (Richain taller) so the dynamic reads visually.</li>
+          <li>Animate a small head turn or shoulder drop when she reacts to him — even 3–4 frames of movement makes the scene feel alive.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 4 -->
+  <div class="scene-card">
+    <div class="scene-header">
+      <div class="scene-num">SC04</div>
+      <div class="scene-meta">
+        <h3>PLEWTOE ENTRANCE — The Energy Shifts</h3>
+        <p>DURATION: 15–20 seconds · MOOD: Comedic relief, warmth</p>
+      </div>
+    </div>
+    <div class="scene-body">
+      <div class="step">
+        <div class="step-dot">1</div>
+        <div class="step-content">
+          <h4>What Happens</h4>
+          <p>Plewtoe arrives and immediately disrupts the serious vibe — not maliciously, he's just Plewtoe. This scene should have quick comic timing: a beat of seriousness, he appears, the tone lightens instantly. His entrance can be physical comedy (trips, crashes, or just appears from somewhere unexpected).</p>
+        </div>
+      </div>
+      <div class="method-block ai-block">
+        <div class="method-label ai">★ AI Method</div>
+        <p>AI prompt: <em>"Tall handsome anime male with fluffy honey-blond medium hair, warm brown eyes with long lashes, broad shoulders, light brown skin, dimples, casual oversized outfit, friendly charming expression, anime style"</em>. Focus on generating his face clearly — his dimples are his signature, make sure the reference shows them.</p>
+      </div>
+      <div class="method-block flip-block">
+        <div class="method-label flip">✏ FlipaClip Hand-Drawn Method</div>
+        <ul>
+          <li>Plewtoe's entrance works best as a "smash cut" — the previous serious scene, then BAM he's suddenly in frame. Only 2–3 transition frames needed.</li>
+          <li>His hair is fluffy and soft — use lighter, loopier strokes than you used for Richain's sharper hair. Add volume at the crown.</li>
+          <li>His dimples: when he smiles, add two small curved indentation marks flanking his smile. Small detail, huge character.</li>
+          <li>Animate a small bounce in his step if he's walking — frame 1: normal, frame 2: slightly up, frame 3: normal again. Repeat for 3 cycles. It makes him look light and energetic.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 5 -->
+  <div class="scene-card">
+    <div class="scene-header">
+      <div class="scene-num">SC05</div>
+      <div class="scene-meta">
+        <h3>DING & GING INTRODUCTION — The Twin Reveal</h3>
+        <p>DURATION: 25–35 seconds · MOOD: Intense, mysterious, cool</p>
+      </div>
+    </div>
+    <div class="scene-body">
+      <div class="step">
+        <div class="step-dot">1</div>
+        <div class="step-content">
+          <h4>What Happens</h4>
+          <p>The Alexander twins appear — and this scene should feel like a reveal, not just an entrance. The most effective technique: show one twin first (Ding — both eyes visible), let the others react, then Ging steps out from behind or beside him. The eye patch is the visual punchline. Make sure there's a beat of silence before someone reacts.</p>
+        </div>
+      </div>
+      <div class="method-block ai-block">
+        <div class="method-label ai">★ AI Method</div>
+        <p>This scene benefits hugely from AI reference. Prompt: <em>"Twin anime males, identical handsome faces, dark warm-brown skin, sleek black hair, dark teal eyes, sharp jawline, tall athletic build, fitted dark outfits, one with a black leather eye patch on right eye, cinematic dramatic lighting, anime art style, side by side composition"</em>. Generate this as a reference for your side-by-side twin shot.</p>
+      </div>
+      <div class="method-block flip-block">
+        <div class="method-label flip">✏ FlipaClip Hand-Drawn Method</div>
+        <ul>
+          <li>Use a split-frame technique: draw the background full-width, then on a separate layer draw Ding on the left and Ging on the right. They should be mirror-perfect except for the eye patch.</li>
+          <li>Ging's eye patch: draw a clean oval shape over his right eye, slightly angled. Add a thin band going around his head. Keep it sleek — it should look intentional, not costume-y.</li>
+          <li>Their dark teal eyes: deep blue-green base, dark limbal ring, bright teal highlight in the iris center, single white catch-light.</li>
+          <li>For the "reveal" moment: animate Ging's face very slightly turning toward camera over 4–5 frames. Even subtle movement creates drama.</li>
+          <li>Hold on a close-up of both faces side-by-side for 15+ frames to let the audience take them in.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 6 -->
+  <div class="scene-card">
+    <div class="scene-header">
+      <div class="scene-num">SC06</div>
+      <div class="scene-meta">
+        <h3>DIGHAROSUE MYTOSA — Antagonist Reveal</h3>
+        <p>DURATION: 20–30 seconds · MOOD: Cold, beautiful, threatening</p>
+      </div>
+    </div>
+    <div class="scene-body">
+      <div class="step">
+        <div class="step-dot">1</div>
+        <div class="step-content">
+          <h4>What Happens</h4>
+          <p>Digharosue appears last in the episode — or is hinted at. His scene should feel like a different temperature from every other scene. Cooler. Quieter. More dangerous. A simple scene: him sitting or standing in a white/grey space, turning to look at camera (the audience), or receiving information about the main group. He does something small and unsettling (turns his silver ring, closes a file, sets something down without looking).</p>
+        </div>
+      </div>
+      <div class="method-block ai-block">
+        <div class="method-label ai">★ AI Method</div>
+        <p>AI prompt for Digharosue: <em>"Ethereally beautiful anime male antagonist, precise silver-white hair, pale violet eyes, pale skin, cold elegant expression, pristine white or dark monochrome tailored outfit, refined and dangerous energy, single silver ring on right index finger, minimalist background, dramatic backlighting, anime art style"</em>. This character benefits from a very clean, high-contrast reference image.</p>
+      </div>
+      <div class="method-block flip-block">
+        <div class="method-label flip">✏ FlipaClip Hand-Drawn Method</div>
+        <ul>
+          <li>His hair: the most precise of all the characters — silver-white with clean lines. No flyaways. Every strand intentional. Use a very light cool-grey base with bright white highlights.</li>
+          <li>Pale violet eyes: ice-blue base with a lavender-violet tint. His iris should be lighter than everyone else's — almost unsettlingly pale.</li>
+          <li>Animate ONLY his hand turning the ring — 6–8 frames of the ring slowly rotating between his fingers. No other movement. This stillness makes him scarier.</li>
+          <li>His scene should have a different color grade: colder, bluer, more desaturated compared to the warmer tones of the main cast scenes. Achieve this in FlipaClip by using a subtle blue-tinted overlay layer at low opacity over his entire scene.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 7 - ENDING -->
+  <div class="scene-card">
+    <div class="scene-header">
+      <div class="scene-num">SC07</div>
+      <div class="scene-meta">
+        <h3>EPISODE ENDING — Hook Scene + End Card</h3>
+        <p>DURATION: 15–25 seconds · MOOD: Tension, unresolved, want-more energy</p>
+      </div>
+    </div>
+    <div class="scene-body">
+      <div class="step">
+        <div class="step-dot">1</div>
+        <div class="step-content">
+          <h4>What Happens</h4>
+          <p>End on a question — a visual cliffhanger. Show Richain's face close-up with an expression shift (something he didn't expect), cut to black, then bring in the "ILLEGAL PEACE" logo with the episode title. Optional: a brief 5-second teaser of next episode (single image or 2-second clip).</p>
+        </div>
+      </div>
+      <div class="method-block flip-block">
+        <div class="method-label flip">✏ FlipaClip / All Methods</div>
+        <ul>
+          <li>End card: use your existing HTML episode design's color palette — dark ink background, gold title text. Simple and branded.</li>
+          <li>Final sound effect before the cut to black: a single low tone or impact sound (no music). Silence after. Then the logo comes up with the theme music starting soft.</li>
+          <li>Export the end card as a 10-second static image video and composite it in your video editor after all scene exports are merged.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- AUDIO -->
+<div id="ip-audio" class="section">
+  <div class="section-header">
+    <p class="section-label label-ip">✦ Step 3 — Audio & Sound</p>
+    <h2 class="section-title">MUSIC, VOICE<br><span class="gold">& SOUND DESIGN</span></h2>
+  </div>
+
+  <div class="scene-card">
+    <div class="scene-header">
+      <div class="scene-num">03</div>
+      <div class="scene-meta">
+        <h3>Audio Production Guide</h3>
+        <p>SOUND DESIGN · Music · Voice Acting</p>
+      </div>
+    </div>
+    <div class="scene-body">
+      <div class="step">
+        <div class="step-dot">1</div>
+        <div class="step-content">
+          <h4>Background Music (BGM)</h4>
+          <p>Use royalty-free tracks from <span class="tool-badge free">Epidemic Sound</span> <span class="tool-badge free">Pixabay Music</span> or <span class="tool-badge ai">Suno AI</span> (generate a custom track). For Illegal Peace, the tone should be: dark cinematic with electronic elements for action scenes, softer orchestral for character moments, and near-silence for Digharosue scenes. Generate separate tracks for each mood and swap them at scene transitions.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot">2</div>
+        <div class="step-content">
+          <h4>Voice Acting</h4>
+          <p>Option A: Record your own voices (or friends) — even amateur voice acting with good audio quality is more engaging than text-only. Use a <span class="tool-badge free">Audacity</span> (free) to record and clean audio. Option B: Use AI voice generation — <span class="tool-badge ai">ElevenLabs</span> for character voices. Create a custom voice for each character and keep the voice ID saved for consistency across all episodes.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot">3</div>
+        <div class="step-content">
+          <h4>Sound Effects</h4>
+          <p>Download from <span class="tool-badge free">Freesound.org</span> or <span class="tool-badge free">Zapsplat</span> — both free. Key SFX for Ep 1: footstep sounds, ambient city noise, door/scene transition whoosh, dramatic impact hit for the Ding/Ging reveal, and a low eerie hum for Digharosue's scenes. Layer ambient city sounds under all outdoor scenes at low volume.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot">4</div>
+        <div class="step-content">
+          <h4>Dialogue Text (If No Voice)</h4>
+          <p>If going text-only for dialogue: use FlipaClip's text layer for speech bubbles in an anime-style font (try <span class="tool-badge free">Google Fonts</span>: "Bangers" or "Permanent Marker"). Add a subtle pop/appear animation by drawing the bubble on 1 frame and the text fading in over the next 3.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- EXPORT -->
+<div id="ip-export" class="section">
+  <div class="section-header">
+    <p class="section-label label-ip">✦ Step 4 — Export & Assemble</p>
+    <h2 class="section-title">FINAL EXPORT<br><span class="gold">& EPISODE ASSEMBLY</span></h2>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <h4>1. Export All Scenes from FlipaClip</h4>
+      <p>Export each scene as an MP4 at highest quality FlipaClip allows. Name them SC01.mp4, SC02.mp4, etc. Check each one plays correctly before moving on.</p>
+    </div>
+    <div class="timeline-item">
+      <h4>2. Import Into Video Editor</h4>
+      <p>Use CapCut (free, mobile-friendly) or VN Editor to arrange all scene files in order on the timeline. Add your BGM tracks on a separate audio layer. Adjust scene timing if needed — if a scene feels too long, trim it here.</p>
+    </div>
+    <div class="timeline-item">
+      <h4>3. Add Audio & SFX</h4>
+      <p>Place BGM tracks and SFX on separate audio layers. Fade music in/out at scene transitions. Keep SFX slightly louder than BGM (BGM at 60–70% volume, SFX at 80–90%).</p>
+    </div>
+    <div class="timeline-item">
+      <h4>4. Color Grade</h4>
+      <p>Apply a subtle overall color grade to unify all scenes — slightly desaturated with a cooler tone and very gentle film grain. In CapCut, use "Cinematic" or create a custom LUT. This makes scenes drawn at different times feel like one consistent episode.</p>
+    </div>
+    <div class="timeline-item">
+      <h4>5. Final Export Settings</h4>
+      <p>Export at 1080p minimum, 30fps. For YouTube: H.264 codec, MP4 container. File size should be under 2GB. Watch the full export once before uploading to catch any sync issues.</p>
+    </div>
+    <div class="timeline-item">
+      <h4>6. Thumbnail Creation</h4>
+      <p>Design a thumbnail featuring Richain's face (the cleanest drawing from SC02) with the title "ILLEGAL PEACE — Episode 1" in bold text. Use your gold/dark color palette. Create in Canva or Adobe Express (both free).</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <p><strong>💡 Production Order Tip:</strong> Don't try to finish one scene perfectly before moving to the next. Do all scenes as rough animatics first (basic movement, no shading), then go back and do a full pass on each scene for detail. This keeps the whole episode moving and prevents burnout on a single scene.</p>
+  </div>
+</div>
+
+<!-- ═══════════════ PART 2: STILL BREATHING ═══════════════ -->
+<div class="part-divider">
+  <p class="part-label">Part Two</p>
+  <h2 class="part-title purple">STILL BREATHING</h2>
+  <p class="part-sub">Vampire Series Manga · Complete Production Guide</p>
+</div>
+
+<div id="sb-intro" class="section">
+  <div class="section-header">
+    <p class="section-label label-sb">✦ Manga Overview</p>
+    <h2 class="section-title">SERIES SETUP &<br><span class="purple">PRODUCTION PHILOSOPHY</span></h2>
+    <p class="section-desc">Still Breathing is a comedic chaos vampire manga with a creeping sense of something bigger. Ludacris is the chaos engine. Zeno is the human anchor. The Court is the long-suffering institution. Your panel work should reflect this tonal balance — comedy framing with dramatic undertones.</p>
+  </div>
+
+  <div class="scene-card sb-card">
+    <div class="scene-header">
+      <div class="scene-num purple">SB</div>
+      <div class="scene-meta">
+        <h3>Manga Format & Tools</h3>
+        <p>TECHNICAL SETUP · Before You Draw Chapter 1</p>
+      </div>
+    </div>
+    <div class="scene-body">
+      <div class="step">
+        <div class="step-dot purple">A</div>
+        <div class="step-content">
+          <h4>Canvas & Format</h4>
+          <p>Standard manga page: <strong>2480×3508px at 600 DPI</strong> (A4 at print quality). For digital-only reading (Webtoon, Tapas), use a long vertical scroll format: <strong>800px wide × variable height</strong> per episode strip. If posting to Webtoon, the vertical format is essential — readers expect it.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot purple">B</div>
+        <div class="step-content">
+          <h4>Drawing Tools</h4>
+          <p><span class="tool-badge flipaclip">FlipaClip</span> can be used for manga pages — create each page as a single-frame scene and use layers for sketching, inking, and toning. Alternatively, <span class="tool-badge free">MediBang Paint</span> (free, has manga page templates and tone sheets) or <span class="tool-badge free">Ibis Paint X</span> (free mobile, excellent for manga) are better suited for static page work. For FlipaClip users: one project = one page, export as PNG.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot purple">C</div>
+        <div class="step-content">
+          <h4>Page Count Per Chapter</h4>
+          <p>Chapter 1 ("Simple Assignment") should be <strong>18–24 pages</strong> for a satisfying read. The breakdown: Opening scene (Restriction House) = 4–5 pages. The Summons = 3–4 pages. The Estate sequence = 5–6 pages. Son's Room fight (Zeno) = 4–5 pages. Courtyard + Ending = 3–4 pages.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SB CHARACTERS -->
+<div id="sb-chars" class="section">
+  <div class="section-header">
+    <p class="section-label label-sb">✦ Step 1 — Character Design</p>
+    <h2 class="section-title">STILL BREATHING<br><span class="purple">CHARACTER DESIGN GUIDE</span></h2>
+  </div>
+
+  <div class="char-grid">
+    <div class="char-card sb">
+      <div class="char-name purple">Ludacris</div>
+      <div class="char-role">The Vampire · Chaotic Protagonist</div>
+      <p class="char-desc">Looks like he should be the most dangerous thing in the room — because he is — but his face betrays him constantly. Lean, slightly-above-average height with a deceptively relaxed posture. Hair: deep crimson-red (dark, not bright — like dried blood with richness) in a medium-length swept-back style that falls forward when he tilts his head. Eyes: a vivid amber-gold that glow faintly. Sharp canines visible when he talks. His coat is long, dark, always perfectly intact no matter what just happened. His default expression: mildly curious, slightly vacant, deeply unbothered.</p>
+    </div>
+    <div class="char-card sb">
+      <div class="char-name purple">Zeno</div>
+      <div class="char-role">The Human · Sarcastic Anchor</div>
+      <p class="char-desc">Looks completely normal, which is the joke, because he is not. Medium height, slightly athletic build — not gym-built, just clearly someone who moves a lot. Dark brown medium-length hair, slightly messy but not disheveled. Warm dark eyes with an expression that reads "I don't know what's happening but I've accepted it." He has the face of someone who's been through a lot and has developed gallows humor as a coping mechanism. His clothes are civilian-casual: dark hoodie or jacket, jeans. Nothing special. He looks exactly like the guy who shouldn't be able to punch a vampire and survive. He does, though.</p>
+    </div>
+    <div class="char-card sb">
+      <div class="char-name purple">The Supreme God</div>
+      <div class="char-role">The Vampire Lord · Ancient Power</div>
+      <p class="char-desc">Ageless beauty that reads as wrong somehow — too symmetrical, too still, like a face in a painting. Extremely long platinum-silver hair worn loosely. Eyes: deep silver-grey with a faint inner glow that's hard to see until it isn't. Tall, composed posture — has never in recorded history appeared rushed. His clothing is ancient-meets-refined: layered dark robes with subtle gold embroidery at the hems. When he smiles, it doesn't reach his eyes. He sits at the end of the chapter reading a report and says two words, and they land with more weight than everyone else's entire conversation.</p>
+    </div>
+    <div class="char-card sb">
+      <div class="char-name purple">Court Members</div>
+      <div class="char-role">The Exhausted Elite · 17 Members</div>
+      <p class="char-desc">A range of appearances — they're a collective comedy unit as much as individuals. The important ones to design for Chapter 1: the one with his hand on his temple (tired middle-aged vampire energy, neatly dressed, stress lines), the one with the clipboard (younger, bureaucratic, has completely disassociated from the horror of this job), and the one who speaks in a tight voice (the most agitated, best-dressed). All 17 share: formal dark attire, visible exhaustion, and the collective aura of people who chose the wrong line of work.</p>
+    </div>
+  </div>
+
+  <div class="tip-box" style="margin-top:24px;">
+    <p><strong>💡 Manga Design Tip:</strong> For Still Breathing, lean into contrast between character designs. Ludacris should look threatening but act puppy. Zeno should look completely normal but hold his own. The Supreme God should look unreal. The Court should look like tired office workers. This visual contrast IS the comedy.</p>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SB PANELS -->
+<div id="sb-panels" class="section">
+  <div class="section-header">
+    <p class="section-label label-sb">✦ Step 2 — Panel-by-Panel Production</p>
+    <h2 class="section-title">CHAPTER 1 PANELS<br><span class="purple">STEP-BY-STEP GUIDE</span></h2>
+    <p class="section-desc">Each manga page broken down into panel layout, what to draw, and specific FlipaClip/MediBang instructions.</p>
+  </div>
+
+  <!-- PAGE GROUP 1 -->
+  <div class="scene-card sb-card">
+    <div class="scene-header">
+      <div class="scene-num purple">P1</div>
+      <div class="scene-meta">
+        <h3>Pages 1–2: The Restriction House Opening</h3>
+        <p>SCENE: Ludacris in the gothic room · Tone: Boredom, comedy</p>
+      </div>
+    </div>
+    <div class="scene-body">
+      <div class="step">
+        <div class="step-dot purple">1</div>
+        <div class="step-content">
+          <h4>Page 1 — Splash or Wide Establishing</h4>
+          <p>Use most of Page 1 as a wide establishing panel: the dim gothic room — velvet curtains, chandelier with half its candles dark, ornate furniture. Then a smaller inset panel at the bottom: Ludacris sprawled across the chair like a discarded coat, seen from above or slightly to the side. His body language should scream "cosmically bored." No dialogue on this page — let the image breathe.</p>
+        </div>
+      </div>
+      <div class="method-block ai-block">
+        <div class="method-label ai">★ AI Method (Backgrounds)</div>
+        <p>Generate the gothic room background: <em>"Gothic Victorian interior, dim candlelit room, velvet curtains, ornate chandelier half-lit, dark wood furniture, manga background style, high detail, black and white with screentones"</em>. Import as a reference layer and trace/ink over it. This saves hours on architectural backgrounds.</p>
+      </div>
+      <div class="method-block flip-block">
+        <div class="method-label flip">✏ FlipaClip / MediBang Method</div>
+        <ul>
+          <li>Draw the room in perspective — pick a vanishing point slightly above center for that gothic "looking down on him" feel.</li>
+          <li>Chandelier detail: don't draw every crystal — suggest them with a few angular shapes and let the light halos do the work.</li>
+          <li>Ludacris's pose: legs draped over one chair arm, head lolling off the other side, one arm hanging. Maximum slouch energy.</li>
+          <li>Add screentone (hatching) to the shadowed curtain areas and floor. In MediBang, use their built-in tone layer. In FlipaClip, simulate with diagonal line hatching on a separate layer.</li>
+        </ul>
+      </div>
+      <div class="step">
+        <div class="step-dot purple">2</div>
+        <div class="step-content">
+          <h4>Page 2 — The 300ml Exchange</h4>
+          <p>4-panel layout: Panel 1 — close-up of the servant's hands holding the silver tray and goblet (no dialogue). Panel 2 — Ludacris's eyes looking at it, flat and unimpressed. Panel 3 — medium shot of both: servant sweating, Ludacris staring. Panel 4 — he's already drunk it (goblet tilted, done), setting it back, deadpan: <em>"I'm still hungry."</em></p>
+        </div>
+      </div>
+      <div class="method-block flip-block">
+        <div class="method-label flip">✏ Panel Layout Notes</div>
+        <ul>
+          <li>Keep Panel 1 and 2 small — they're setup. Let Panel 3 be the wide shot. Panel 4 gets the comic timing: Ludacris should be back in his bored slouch by the time this panel shows, like the whole drinking happened off-panel.</li>
+          <li>The servant's expression is key: draw visible sweat drops (classic manga sweat = the universal language of anxiety). Don't be subtle about it.</li>
+          <li>Speech bubbles: Ludacris's bubbles should be calm, rounded ovals. No jagged edges — his delivery is flat, never exclamatory. The servant's bubble can have a slight wobble to the outline suggesting nervousness.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE GROUP 2 -->
+  <div class="scene-card sb-card">
+    <div class="scene-header">
+      <div class="scene-num purple">P2</div>
+      <div class="scene-meta">
+        <h3>Pages 3–6: The Summons</h3>
+        <p>SCENE: Court Rep delivers the assignment · Tone: Comedy escalating to reluctant agreement</p>
+      </div>
+    </div>
+    <div class="scene-body">
+      <div class="step">
+        <div class="step-dot purple">1</div>
+        <div class="step-content">
+          <h4>Pages 3–4 — Court Rep Arrives</h4>
+          <p>Page 3: The Court Rep enters. Draw him visibly bracing himself — shoulders tense, document clutched with both hands. Wide panel of him in the doorway, then a medium panel of Ludacris still staring at the ceiling, not acknowledging him at all. Page 4: The dialogue exchange begins. Use alternating panels — Rep speaking (nervous), Ludacris responding (still not looking). Keep Ludacris's ceiling-staring position for at least 3 panels before he sits up. The longer he ignores the rep, the funnier it lands.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot purple">2</div>
+        <div class="step-content">
+          <h4>Pages 5–6 — "Is This a Joke?" Escalation</h4>
+          <p>This is your comedy peak page. The dialogue ping-pong about "one person, sleeping, it's a chore" should have quick tight panels — 5 or 6 small panels per page, fast back-and-forth. Then the Court Rep breaks: <em>"SIR."</em> — this panel needs to be bigger and have a dramatic impact line effect (speed lines radiating from the rep). It's the joke that the soft-spoken bureaucrat is the one who finally snaps.</p>
+        </div>
+      </div>
+      <div class="method-block flip-block">
+        <div class="method-label flip">✏ Comedy Pacing in Panels</div>
+        <ul>
+          <li>For the rapid dialogue exchange: make the panels narrow and tall — stacked vertically. This creates a fast-read rhythm, like manga speed-reading.</li>
+          <li>For <strong>"SIR."</strong>: this panel should be at least double the width of the surrounding panels. Add speed lines (jagged lines radiating from behind the rep's head). His eyes should be wide. This is a comedy impact moment — play it up.</li>
+          <li>Ludacris's reaction to "SIR": he looks at the 300ml goblet. Make sure the goblet is visible in the panel — it's the silent punchline.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE GROUP 3 -->
+  <div class="scene-card sb-card">
+    <div class="scene-header">
+      <div class="scene-num purple">P3</div>
+      <div class="scene-meta">
+        <h3>Pages 7–12: The Armed Estate</h3>
+        <p>SCENE: The assignment goes sideways · Tone: Action-comedy, aftermath horror-comedy</p>
+      </div>
+    </div>
+    <div class="scene-body">
+      <div class="step">
+        <div class="step-dot purple">1</div>
+        <div class="step-content">
+          <h4>Pages 7–8 — Outside the Gate</h4>
+          <p>One big panel: the fortified estate at night — imposing, clearly heavily guarded, the kind of place that screams "impossible to breach." Inset: Ludacris standing outside the gate. His hands in his pockets. His expression: mild interest. The contrast between how serious the estate looks and how casual he looks IS the joke. Give him 2 dialogue bubbles: <em>"They said only the son."</em> Then a pause panel of him tilting his head. Then: <em>"But there's like… fifty people in there."</em> Then his face. Then: <em>"Hm."</em></p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot purple">2</div>
+        <div class="step-content">
+          <h4>Pages 9–10 — The Aftermath (The Joke Delivery)</h4>
+          <p>THIS is the payoff scene and deserves the full page. Page 9: Wide shot of the foyer — every guard, servant, and dog. Unconscious. Neatly stacked by size. The Court members stand in the entrance surveying it. No dialogue — just reactions. Draw each Court member's face clearly: hand-to-temple, clipboard-at-ready, dead-eyed-no-longer-surprised. Page 10: The three-line Court exchange — "He did it again." "Every single one." "He stacked them." Three small panels. Then Ludacris appears from the hallway: wide panel. Coat perfect. Not a drop of blood. Wiping his hands like he just finished a project. <em>"Relax. They're not dead."</em></p>
+        </div>
+      </div>
+      <div class="method-block ai-block">
+        <div class="method-label ai">★ AI Reference for Page 9</div>
+        <p>Generate a reference for the "unconscious people stacked neatly" scene: <em>"Anime scene, dramatic comedic aftermath, multiple people unconscious and neatly stacked by height in a grand foyer, shocked observers in background, manga style, black and white"</em>. The geometric neatness of the stacking is the visual joke — make sure that reads clearly in your final panels.</p>
+      </div>
+      <div class="step">
+        <div class="step-dot purple">3</div>
+        <div class="step-content">
+          <h4>Pages 11–12 — The "Technically" Exchange</h4>
+          <p>The argument between Ludacris and the Court about what the assignment actually was. This is character comedy gold. Use a 2-character exchange layout: Court member on one side, Ludacris on the other, alternating. Ludacris walking away while still talking (Page 12) — draw him from behind, already mid-stride: <em>"I'm going to finish the actual assignment. You're welcome for the cleanup, by the way. Very organized."</em> This should end with the Court member's face. Say nothing. Let the face carry it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE GROUP 4 -->
+  <div class="scene-card sb-card">
+    <div class="scene-header">
+      <div class="scene-num purple">P4</div>
+      <div class="scene-meta">
+        <h3>Pages 13–17: Zeno — The Son's Room</h3>
+        <p>SCENE: Ludacris meets the target · Tone: Action with snark</p>
+      </div>
+    </div>
+    <div class="scene-body">
+      <div class="step">
+        <div class="step-dot purple">1</div>
+        <div class="step-content">
+          <h4>Pages 13–14 — The First Meeting</h4>
+          <p>Page 13: The door opens. Ludacris expects empty/sleeping. Instead: Zeno. Awake. Sitting up. Looking directly at him. Draw Zeno with the energy of someone who has accepted the situation and moved past fear into practicality. His first line: <em>"...You took a while. I heard the whole house go quiet."</em> — his face should be tired-but-alert. Page 14: Ludacris stares back. Genuinely surprised (show it in his eyes — one of the rare times something actually registers on his face). <em>"You were waiting?"</em> Then Zeno's response, and his shoulder-roll as he stands: <em>"So. What are you?"</em></p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot purple">2</div>
+        <div class="step-content">
+          <h4>Pages 15–16 — The Fight</h4>
+          <p>The fight should feel chaotic-but-clean in manga form. Use dynamic action panels — diagonal panel cuts, speed lines, impact SFX text (CRASH, SLAM in bold manga style). Key visual beats: Zeno throwing a punch that actually makes contact — draw the impact, Ludacris's slight head-turn, his expression going from bored to intrigued. Zeno taking a hit and shaking it off — draw the hit landing, then next panel: Zeno standing back up, grimacing, but standing. This is the moment that makes Ludacris actually pay attention. Convey his shift from "chore" to "entertained" through his expression changing across these pages.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot purple">3</div>
+        <div class="step-content">
+          <h4>Page 17 — The End of the Fight + "...Cool."</h4>
+          <p>Zeno finally goes down — breathing hard, still glaring up. Draw this from Ludacris's perspective: looking down at Zeno. Then a panel of Ludacris crouching down, genuinely curious: <em>"What are you?"</em> Zeno's gritted-teeth response: <em>"A person. What are you?"</em> Ludacris simply: <em>"A vampire."</em> Beat panel — hold on Zeno's face for a full panel. Then the smallest panel on the page: his eyes closing. <em>"...Cool."</em> passes out. End on Ludacris's face: blank stare, then the beginnings of genuine interest. This should be a 5-panel page — the pacing is everything here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE GROUP 5 -->
+  <div class="scene-card sb-card">
+    <div class="scene-header">
+      <div class="scene-num purple">P5</div>
+      <div class="scene-meta">
+        <h3>Pages 18–21: The Courtyard + Chapter Ending</h3>
+        <p>SCENE: The reveal no one asked for · Tone: Darkly funny → genuinely unsettling</p>
+      </div>
+    </div>
+    <div class="scene-body">
+      <div class="step">
+        <div class="step-dot purple">1</div>
+        <div class="step-content">
+          <h4>Pages 18–19 — The Courtyard Scene</h4>
+          <p>Zeno, tied up, sitting next to the Court members who are having their own stressed murmur-huddle. Draw him awake, eavesdropping, with the expression of someone who is absolutely taking mental notes. Draw the stacked unconscious bodies faintly visible through the open estate doors in the background — keep them in the composition. Zeno's question: <em>"Why not just kill him?"</em> The Court members exchange looks. <em>"We can't."</em> Then the whispered exchange: <em>"But he doesn't know that."</em> This exchange should feel heavy — the panels slow down, more air between them, less crowded.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot purple">2</div>
+        <div class="step-content">
+          <h4>Pages 20–21 — The Chapter Close + Supreme God Reveal</h4>
+          <p>Page 20: Zeno looks toward where Ludacris is (somewhere off panel, probably eating a guard's snacks). He looks back at the Court. <em>"So you can't control him."</em> Silence panel — draw the Court members not answering. A full silent panel of their faces. Then: just a panel caption — <em>"Which is, itself, an answer."</em> Page 21: The Supreme God scene. His desk. The report. Small tight panels building to his face. <em>"...He actually obeyed."</em> Then a wider panel — that unreadable expression. Not quite a smile. <em>"Interesting."</em> Final panel: black. Just his words floating: <strong>END OF CHAPTER 1</strong>.</p>
+        </div>
+      </div>
+      <div class="method-block flip-block">
+        <div class="method-label flip">✏ Tone Shift for the Supreme God's Scene</div>
+        <ul>
+          <li>Every scene before this has had visible line weight variation and active hatching. The Supreme God's scene: cleaner lines, fewer screentones, more white space. The visual "silence" matches his character.</li>
+          <li>His face should be drawn with exceptional care — he has the most important face in the chapter even though he's in it for 1 page. Take your time on his panel.</li>
+          <li>The "not quite a smile" expression: corners of the mouth raised barely perceptibly. His eyes unchanged. This is the scariest expression in the chapter.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SB INKING & TONES -->
+<div class="section">
+  <div class="section-header">
+    <p class="section-label label-sb">✦ Step 3 — Inking, Shading & Tones</p>
+    <h2 class="section-title">FINISHING YOUR<br><span class="purple">MANGA PAGES</span></h2>
+  </div>
+
+  <div class="scene-card sb-card">
+    <div class="scene-header">
+      <div class="scene-num purple">03</div>
+      <div class="scene-meta">
+        <h3>Inking & Screentone Guide</h3>
+        <p>FINISHING PASS · After sketching is complete</p>
+      </div>
+    </div>
+    <div class="scene-body">
+      <div class="step">
+        <div class="step-dot purple">1</div>
+        <div class="step-content">
+          <h4>Inking Line Weights</h4>
+          <p>Use variable line weight for character outlines: thick outer strokes (2–3px), thin inner detail strokes (0.5–1px). Backgrounds: thinner than characters so they recede. Foreground objects: thicker. In FlipaClip, change brush size manually. In MediBang, use the G-Pen brush with pressure sensitivity.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot purple">2</div>
+        <div class="step-content">
+          <h4>Screentones / Shading</h4>
+          <p>For Still Breathing's tone (dark but comedic), use moderate screentone density — not too flat, not too dark. Key shading areas: under chins, in hair shadows, inside the room corners, and on Ludacris's coat. MediBang has built-in tone layers. In FlipaClip or Ibis Paint, create a diagonal hatch layer on top, set to multiply, and erase to shape.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot purple">3</div>
+        <div class="step-content">
+          <h4>Sound Effects (SFX) Text</h4>
+          <p>Draw SFX text by hand for authenticity — CRASH, THUD, SLAM integrated into the action panels. Big font, bold strokes, slightly angular. For quieter moments, use smaller italic SFX. In digital tools, you can use a manga SFX font (<span class="tool-badge free">Manga Temple font</span> — free on DaFont) and then hand-outline around it for that drawn look.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot purple">4</div>
+        <div class="step-content">
+          <h4>Speech Bubble Consistency</h4>
+          <p>Ludacris: round, calm bubbles — never jagged. His delivery is flat. Zeno: slightly irregular bubbles that feel casual and quick. Court members: formal rectangular boxes when they're in official mode, rounder when stressed. Supreme God: no bubble outline — just text floating in white space. This visual system reinforces their personalities without a single word.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SB PUBLISH -->
+<div id="sb-publish" class="section">
+  <div class="section-header">
+    <p class="section-label label-sb">✦ Step 4 — Publishing</p>
+    <h2 class="section-title">RELEASING<br><span class="purple">STILL BREATHING</span></h2>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item purple">
+      <h4>1. Export Pages</h4>
+      <p>Export each page as PNG at full resolution (600 DPI for print, 150 DPI for web-optimized). Name them: SB_CH01_P01.png through SB_CH01_P21.png.</p>
+    </div>
+    <div class="timeline-item purple">
+      <h4>2. Format for Platform</h4>
+      <p>For <strong>Webtoon</strong>: stack all pages vertically into a long scroll. Use Photoshop or Canva to merge — canvas 800px wide, add pages top to bottom with small white gaps between. For <strong>Tapas</strong>: upload pages individually. For <strong>Instagram/TikTok</strong>: post as a carousel, 1 page per slide.</p>
+    </div>
+    <div class="timeline-item purple">
+      <h4>3. Cover Page Design</h4>
+      <p>Your Chapter 1 cover: Ludacris in the foreground (full body, coat, effortlessly dangerous), the Court members as small stressed figures behind him, the estate visible in the far background. Title: STILL BREATHING in bold. Tagline: "One assignment. Zero obeyed rules." or similar.</p>
+    </div>
+    <div class="timeline-item purple">
+      <h4>4. Release Schedule</h4>
+      <p>For building an audience: release bi-weekly (one chapter every 2 weeks). Use the time between to draw 2–3 pages ahead so you always have a buffer. Post character art and teasers on social media in the week between chapter releases to keep engagement up.</p>
+    </div>
+    <div class="timeline-item purple">
+      <h4>5. Cross-Promote with Illegal Peace</h4>
+      <p>Both properties share your creative brand. Post them on the same accounts with consistent branding. Link the anime episode in your manga description and vice versa. Build one audience for both — people who love one will want the other.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <p><strong>💡 Final Creator Note:</strong> Still Breathing's biggest strength is its tone — it's funny in a genuinely clever way, not just random. Ludacris's comedy works because it comes from character, not just chaos. Make sure that reading his panels, the audience gets that he's not stupid — he just has a completely different relationship with rules than everyone else. That distinction is what makes him lovable instead of just annoying. Trust the writing. Execute the visuals with care. This story has real legs.</p>
+  </div>
+
+  <div class="warn-box">
+    <p><strong>⚠ Remember:</strong> Both projects — Illegal Peace and Still Breathing — should have consistent creator branding across all posts. Your name/handle, a consistent color signature or watermark, and always a CTA (follow for more, link to next episode/chapter). Build the brand from Episode 1, Chapter 1. Don't wait until you feel "ready."</p>
+  </div>
+</div>
+
+<!-- MASTER CHECKLIST -->
+<div class="section">
+  <div class="section-header">
+    <p class="section-label label-green">✦ Master Checklist</p>
+    <h2 class="section-title">BEFORE YOU<br><span class="green">PUBLISH ANYTHING</span></h2>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:32px; margin-top:8px;">
+    <div>
+      <p style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--ip-gold);margin-bottom:16px;">ILLEGAL PEACE EP 1</p>
+      <ul class="checklist">
+        <li>Character model sheets done for all 6 characters</li>
+        <li>All 7 scenes animated (even rough pass)</li>
+        <li>Background art for each scene location</li>
+        <li>BGM selected and licensed/cleared</li>
+        <li>SFX sourced and placed</li>
+        <li>Voice acting or text dialogue finalized</li>
+        <li>All scenes exported from FlipaClip</li>
+        <li>Scenes assembled in video editor in order</li>
+        <li>Color grade applied to full episode</li>
+        <li>Final export watched completely once</li>
+        <li>Thumbnail created</li>
+        <li>YouTube/platform description written</li>
+      </ul>
+    </div>
+    <div>
+      <p style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--sb-purple);margin-bottom:16px;">STILL BREATHING CH 1</p>
+      <ul class="checklist">
+        <li class="sb">Character design sketches for all 4 main characters</li>
+        <li class="sb">Model sheets (face close-up + full body per character)</li>
+        <li class="sb">All 21 pages sketched</li>
+        <li class="sb">All 21 pages inked cleanly</li>
+        <li class="sb">Screentones/shading applied</li>
+        <li class="sb">SFX text drawn in</li>
+        <li class="sb">All speech bubbles lettered</li>
+        <li class="sb">Cover page designed</li>
+        <li class="sb">Pages exported as PNG</li>
+        <li class="sb">Formatted for target platform</li>
+        <li class="sb">Chapter description + tags written</li>
+        <li class="sb">Social media teaser posts prepared</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>ILLEGAL PEACE × STILL BREATHING · Complete Production Guide</p>
+  <p style="margin-top:8px;opacity:0.5;">Built for your creative process — now go make it real.</p>
+</footer>
+
+</body>
+</html>
